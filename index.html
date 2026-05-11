@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMath ML | Sistema web de rendimiento académico</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <section class="login-page" id="loginPage">
+    <div class="login-info">
+      <div class="school-badge">
+        <img src="assets/logo.svg" alt="Logo EduMath ML" />
+        <div>
+          <h1>EduMath ML</h1>
+          <p>Carabayllo - Lima, Perú | 2026</p>
+        </div>
+      </div>
+
+      <h2>Sistema web basado en <span>Machine Learning</span> para el rendimiento académico en matemáticas</h2>
+      <p class="intro">
+        Plataforma académica para estudiantes de 1.º, 2.º y 3.º de secundaria. Registra pretest y postest,
+        analiza indicadores, predice el nivel de riesgo y recomienda videos educativos por área matemática.
+      </p>
+
+      <div class="login-tags">
+        <span>📊 Pretest y postest</span>
+        <span>🤖 Predicción ML</span>
+        <span>📝 Examen online</span>
+        <span>💬 Chatbot IA</span>
+        <span>📚 Videos por área</span>
+      </div>
+    </div>
+
+    <div class="login-box-area">
+      <div class="login-card">
+        <div class="logo-center">
+          <img src="assets/logo.svg" alt="Logo EduMath ML" />
+          <h3>Acceso al sistema</h3>
+          <p>Ingrese como docente o administrador académico.</p>
+        </div>
+
+        <label for="usuarioLogin">Usuario</label>
+        <input type="text" id="usuarioLogin" placeholder="Ejemplo: docente" value="docente" />
+
+        <label for="claveLogin">Contraseña</label>
+        <input type="password" id="claveLogin" placeholder="Ejemplo: 123456" value="123456" />
+
+        <button class="btn btn-primary full-btn" onclick="entrarSistema()">Ingresar al sistema</button>
+        <button class="btn btn-light full-btn" onclick="mostrarCredenciales()">Ver datos de prueba</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="main-app" id="mainApp">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-logo">
+        <img src="assets/logo.svg" alt="Logo EduMath ML" />
+        <div>
+          <h2>EduMath ML</h2>
+          <p>Panel académico</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <p class="menu-title">Panel principal</p>
+        <a class="active" href="#inicio">🏠 Inicio</a>
+        <a href="#indicadores">📊 Indicadores</a>
+        <a href="#estudiantes">👥 Estudiantes</a>
+        <a href="#evaluacion">🧪 Pretest / Postest</a>
+        <a href="#prediccion">🤖 Predicción ML</a>
+
+        <p class="menu-title">Apoyo al estudiante</p>
+        <a href="#examen-online">📝 Examen online</a>
+        <a href="#chatbot">💬 Chatbot IA</a>
+        <a href="#videos">🎥 Videos por área</a>
+        <a href="#reporte">📄 Reporte</a>
+
+        <button onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div>
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">☰ Menú</button>
+          <h1>Panel académico inteligente</h1>
+          <p>Sistema web para analizar y mejorar el rendimiento académico en matemáticas.</p>
+        </div>
+        <div class="user-chip">
+          <div class="avatar">IA</div>
+          <div>
+            <strong>Docente / Administrador</strong><br>
+            <span>Seguimiento académico 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="hero-dashboard" id="inicio">
+        <div>
+          <h2>Predicción y mejora del aprendizaje matemático</h2>
+          <p>
+            Este sistema permite medir el nivel inicial del estudiante con un pretest, comparar su avance con
+            un postest y generar una predicción académica para identificar si necesita refuerzo.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#evaluacion">Registrar evaluación</a>
+            <a class="btn btn-white" href="#chatbot">Abrir chatbot IA</a>
+          </div>
+        </div>
+        <img src="assets/logo.svg" alt="Logo EduMath ML" />
+      </section>
+
+      <section class="section-block" id="indicadores">
+        <div class="section-heading">
+          <div>
+            <h2>Indicadores generales</h2>
+            <p>Resumen automático según los estudiantes registrados en el sistema.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="icon">👥</div>
+            <h3 id="totalAlumnos">0</h3>
+            <p>Estudiantes registrados</p>
+          </div>
+          <div class="stat-card">
+            <div class="icon">🧪</div>
+            <h3 id="promPretest">0.0</h3>
+            <p>Promedio pretest</p>
+          </div>
+          <div class="stat-card">
+            <div class="icon">✅</div>
+            <h3 id="promPostest">0.0</h3>
+            <p>Promedio postest</p>
+          </div>
+          <div class="stat-card">
+            <div class="icon">📈</div>
+            <h3 id="mejoraGeneral">0.0</h3>
+            <p>Mejora general</p>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="card">
+            <h3>Comparación por grado</h3>
+            <canvas id="chartGrados" height="210"></canvas>
+          </div>
+          <div class="card">
+            <h3>Nivel de riesgo</h3>
+            <canvas id="chartRiesgo" height="210"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="estudiantes">
+        <div class="section-heading">
+          <div>
+            <h2>Registro de estudiantes</h2>
+            <p>Solo considera estudiantes de 1.º, 2.º y 3.º de secundaria.</p>
+          </div>
+          <button class="btn btn-light" onclick="cargarDatosDemo()">Cargar datos de prueba</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Nuevo estudiante</h3>
+            <label for="nombreAlumno">Nombres y apellidos</label>
+            <input type="text" id="nombreAlumno" placeholder="Ejemplo: María López" />
+
+            <label for="gradoAlumno">Grado</label>
+            <select id="gradoAlumno">
+              <option value="1">1.º de secundaria</option>
+              <option value="2">2.º de secundaria</option>
+              <option value="3">3.º de secundaria</option>
+            </select>
+
+            <label for="seccionAlumno">Sección</label>
+            <input type="text" id="seccionAlumno" placeholder="Ejemplo: A" />
+
+            <label for="edadAlumno">Edad</label>
+            <input type="number" id="edadAlumno" min="10" max="16" placeholder="Ejemplo: 13" />
+
+            <button class="btn btn-primary full-btn" onclick="registrarAlumno()">Registrar estudiante</button>
+          </div>
+
+          <div class="card">
+            <h3>Lista de estudiantes</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Estudiante</th>
+                    <th>Grado</th>
+                    <th>Sección</th>
+                    <th>Edad</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaAlumnos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="evaluacion">
+        <div class="section-heading">
+          <div>
+            <h2>Evaluación pretest y postest</h2>
+            <p>Registra las notas para medir si los estudiantes aprendieron mejor.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Registrar notas</h3>
+
+            <label for="selectAlumnoEvaluacion">Estudiante</label>
+            <select id="selectAlumnoEvaluacion"></select>
+
+            <label for="areaDebil">Área matemática principal</label>
+            <select id="areaDebil">
+              <option value="Aritmética">Aritmética</option>
+              <option value="Álgebra">Álgebra</option>
+              <option value="Razonamiento Matemático">Razonamiento Matemático</option>
+              <option value="Geometría">Geometría</option>
+              <option value="Trigonometría">Trigonometría</option>
+            </select>
+
+            <label for="notaPretest">Nota pretest</label>
+            <input type="number" id="notaPretest" min="0" max="20" step="0.1" placeholder="0 a 20" />
+
+            <label for="notaPostest">Nota postest</label>
+            <input type="number" id="notaPostest" min="0" max="20" step="0.1" placeholder="0 a 20" />
+
+            <label for="asistenciaEval">Asistencia (%)</label>
+            <input type="number" id="asistenciaEval" min="0" max="100" placeholder="0 a 100" />
+
+            <label for="tareasEval">Tareas entregadas (%)</label>
+            <input type="number" id="tareasEval" min="0" max="100" placeholder="0 a 100" />
+
+            <label for="participacionEval">Participación (%)</label>
+            <input type="number" id="participacionEval" min="0" max="100" placeholder="0 a 100" />
+
+            <button class="btn btn-gold full-btn" onclick="registrarEvaluacion()">Guardar evaluación</button>
+            <div class="result-box" id="resultadoEvaluacion">Aquí aparecerá la comparación pretest/postest.</div>
+          </div>
+
+          <div class="card">
+            <h3>Resultados de evaluación</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Estudiante</th>
+                    <th>Grado</th>
+                    <th>Pretest</th>
+                    <th>Postest</th>
+                    <th>Mejora</th>
+                    <th>Resultado</th>
+                    <th>Riesgo</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaEvaluaciones"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="prediccion">
+        <div class="section-heading">
+          <div>
+            <h2>Modelo de predicción ML</h2>
+            <p>Demo predictiva: clasifica riesgo académico usando notas, asistencia, tareas y participación.</p>
+          </div>
+        </div>
+
+        <div class="model-grid">
+          <div class="model-card">
+            <div class="big-icon">🧾</div>
+            <h3>Variables de entrada</h3>
+            <ul>
+              <li>Nota de pretest.</li>
+              <li>Nota de postest.</li>
+              <li>Asistencia del estudiante.</li>
+              <li>Tareas entregadas.</li>
+              <li>Participación en clase.</li>
+              <li>Área matemática con dificultad.</li>
+            </ul>
+          </div>
+          <div class="model-card">
+            <div class="big-icon">⚙️</div>
+            <h3>Proceso</h3>
+            <ul>
+              <li>El sistema calcula la mejora académica.</li>
+              <li>Normaliza los indicadores en porcentaje.</li>
+              <li>Genera un puntaje predictivo.</li>
+              <li>Clasifica el riesgo académico.</li>
+            </ul>
+          </div>
+          <div class="model-card">
+            <div class="big-icon">🎯</div>
+            <h3>Salida esperada</h3>
+            <ul>
+              <li>Riesgo bajo, medio o alto.</li>
+              <li>Probabilidad de mejora.</li>
+              <li>Recomendación personalizada.</li>
+              <li>Videos para reforzar el área débil.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>Nota:</strong> Esta versión es una demo para GitHub Pages. Para un modelo ML real con Python,
+          se puede conectar después con Flask, FastAPI o una API externa.
+        </div>
+      </section>
+
+      <section class="section-block" id="examen-online">
+        <div class="section-heading">
+          <div>
+            <h2>Examen online</h2>
+            <p>Coloca aquí tus enlaces reales de Google Forms, Quizizz, Moodle o Microsoft Forms.</p>
+          </div>
+        </div>
+
+        <div class="exam-grid">
+          <div class="exam-card">
+            <div class="big-icon">🧪</div>
+            <h3>Pretest online</h3>
+            <p>Evaluación inicial para medir el nivel del estudiante antes de usar la estrategia de refuerzo.</p>
+            <a class="btn btn-primary" id="linkPretest" target="_blank" rel="noopener">Entrar al pretest</a>
+          </div>
+
+          <div class="exam-card">
+            <div class="big-icon">✅</div>
+            <h3>Postest online</h3>
+            <p>Evaluación final para comparar resultados y verificar si el estudiante mejoró.</p>
+            <a class="btn btn-gold" id="linkPostest" target="_blank" rel="noopener">Entrar al postest</a>
+          </div>
+
+          <div class="exam-card">
+            <div class="big-icon">🔗</div>
+            <h3>Configurar enlaces</h3>
+            <p>Pega tus enlaces reales. Se guardarán en este navegador.</p>
+            <label for="inputPretest">Link pretest</label>
+            <input type="url" id="inputPretest" placeholder="https://forms.gle/..." />
+            <label for="inputPostest">Link postest</label>
+            <input type="url" id="inputPostest" placeholder="https://forms.gle/..." />
+            <button class="btn btn-light full-btn" onclick="guardarLinksExamen()">Guardar links</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="chatbot">
+        <div class="section-heading">
+          <div>
+            <h2>Chatbot IA matemático</h2>
+            <p>Asistente inteligente que recomienda temas y videos según grado y área.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Consulta del estudiante</h3>
+
+            <label for="chatGrado">Grado</label>
+            <select id="chatGrado">
+              <option value="1">1.º de secundaria</option>
+              <option value="2">2.º de secundaria</option>
+              <option value="3">3.º de secundaria</option>
+            </select>
+
+            <label for="chatArea">Área de matemática</label>
+            <select id="chatArea">
+              <option value="Aritmética">Aritmética</option>
+              <option value="Álgebra">Álgebra</option>
+              <option value="Razonamiento Matemático">Razonamiento Matemático</option>
+              <option value="Geometría">Geometría</option>
+              <option value="Trigonometría">Trigonometría</option>
+            </select>
+
+            <label for="chatPregunta">Pregunta o dificultad</label>
+            <textarea id="chatPregunta" rows="5" placeholder="Ejemplo: No entiendo fracciones, ecuaciones, triángulos, razones trigonométricas..."></textarea>
+
+            <button class="btn btn-primary full-btn" onclick="responderChatbot()">Enviar al chatbot</button>
+          </div>
+
+          <div class="card chat-panel">
+            <h3>Respuesta del chatbot</h3>
+            <div id="chatRespuesta" class="chat-bubble">
+              Hola 👋. Selecciona tu grado, área y escribe tu dificultad para recomendarte videos y ejercicios.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="videos">
+        <div class="section-heading">
+          <div>
+            <h2>Videos por área matemática</h2>
+            <p>Enlaces automáticos de búsqueda según el nivel del estudiante.</p>
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+      </section>
+
+      <section class="section-block" id="reporte">
+        <div class="section-heading">
+          <div>
+            <h2>Reporte académico</h2>
+            <p>Resumen para copiar en tu informe o mostrar al docente.</p>
+          </div>
+          <button class="btn btn-light" onclick="descargarCSV()">Descargar CSV</button>
+        </div>
+
+        <div class="card">
+          <h3>Interpretación de resultados</h3>
+          <div class="result-box" id="textoReporte"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <img src="assets/logo.svg" alt="Logo EduMath ML" />
+          <div>
+            <strong>EduMath ML</strong>
+            <p>Sistema web basado en Machine Learning para matemáticas - Carabayllo 2026.</p>
+          </div>
+        </div>
+        <span>© 2026 | Proyecto académico</span>
+      </footer>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
